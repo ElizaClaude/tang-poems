@@ -1,6 +1,6 @@
 # 全唐诗
 
-A clean, fast reader for the Complete Tang Poems: 57,472 poems by 3,663 poets. No adverts, no login.
+A clean, fast reader for the Complete Tang Poems: 57,225 poems by 3,653 poets. No adverts, no login.
 
 - A poem a day, from 唐诗三百首 or from all poems
 - Search by title, line, poet or pinyin (`jyj` finds 静夜思)
