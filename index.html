@@ -68,7 +68,9 @@ mark{background:var(--hl);color:inherit;border-radius:2px}
 /* today */
 .today{margin:4px 12px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .today .th{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px 0;font-size:13px;color:var(--muted)}
-.today .th select{font-size:12px;padding:2px 4px}
+/* two large buttons, not a menu: easy to tap on an e-ink tablet */
+.today .src{display:flex;gap:8px;padding:8px 12px 2px}
+.today .src button{flex:1;min-height:46px;font-size:16px;touch-action:manipulation}
 .today .tb{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:6px 14px 4px}
 .today .tt{font-size:17px;font-weight:600;font-family:var(--title)}
 .today .ta{font-size:14px;color:var(--accent)}
@@ -5955,11 +5957,12 @@ function dateLabel(){const d=new Date();return (d.getMonth()+1)+"月"+d.getDate(
 function todayPoem(){const i=todayIdx();if(P[i])return P[i];
 need(i,i+1).then(()=>{if(todayIdx()===i){renderToday();if(atHome())renderView();}},()=>{if(atHome())$("view").innerHTML=FAIL();});return null;}
 function renderToday(){const p=todayPoem();const n=4,cut=p&&p.lines.length>n;
-$("today").innerHTML=`<div class="th"><span>${T("今日一首")} · ${T(dateLabel())}</span><select id="srcSel" aria-label="${T("推荐范围")}"><option value="300"${S.src==="300"?" selected":""}>${T("从唐诗三百首")}</option><option value="all"${S.src==="all"?" selected":""}>${T("从全唐诗")}</option></select></div>
+$("today").innerHTML=`<div class="th"><span>${T("今日一首")} · ${T(dateLabel())}</span></div>
+<div class="src" role="group" aria-label="${T("推荐范围")}">${[["300","唐诗三百首"],["all","全唐诗"]].map(([v,lab])=>`<button data-src="${v}" aria-pressed="${S.src===v}">${T(lab)}</button>`).join("")}</div>
 ${!p?`<div class="tb">${T("正在取诗…")}</div>`:`<button class="tb" data-open="${p.k}"><span class="tt">${E("《"+p.title+"》")}</span> <span class="ta">${E(A[p.a].name)}</span><div class="tl${cut?" cut":""}">${p.lines.slice(0,n).map(E).join("<br>")}</div></button>
 <div class="tact"><button class="shuf" id="bShuf">${SHUF}<span>${T("换一首")}</span></button><span class="sp"></span>${heartBtn(p.k,-1)}</div>`}`;
 if(p)$("bShuf").onclick=shuffle;
-$("srcSel").onchange=e=>{S.src=e.target.value;store.set("tang:src",S.src);renderToday();if(atHome())renderView();};}
+$("today").querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>{if(S.src===b.dataset.src)return;S.src=b.dataset.src;store.set("tang:src",S.src);renderToday();if(atHome())renderView();});}
 
 /* ---------- search ---------- */
 const strip=s=>s.replace(/[，。？！；：、“”‘’《》（）\s·—…「」『』,.?!;:]/g,"");
